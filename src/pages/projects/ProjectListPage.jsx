@@ -28,7 +28,7 @@ const formatCurrency = (amount) => {
 export default function ProjectListPage() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [view, setView] = useState('grid');
+  const [view, setView] = useState('list');
   const [filter, setFilter] = useState('ALL');
   const [search, setSearch] = useState('');
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -228,7 +228,6 @@ export default function ProjectListPage() {
                   <td className="text-sm">{new Date(project.createdAt).toLocaleDateString('en-IN')}</td>
                   <td>
                     <div className="flex gap-xs" onClick={(e) => e.stopPropagation()}>
-                      <button className="btn btn-icon btn-ghost btn-sm"><Eye size={14} /></button>
                       <button className="btn btn-icon btn-ghost btn-sm text-danger" onClick={(e) => handleDelete(project.id, e)}>
                         <Trash2 size={14} />
                       </button>
@@ -266,7 +265,7 @@ export default function ProjectListPage() {
 }
 
 function CreateProjectModal({ onClose, onCreated, erpType }) {
-  const [form, setForm] = useState({ name: '', description: '', status: 'PLANNED', budget: '' });
+  const [form, setForm] = useState({ name: '', description: '', status: 'PLANNED', budget: '', clientName: '' });
   const [submitting, setSubmitting] = useState(false);
   const toast = useToast();
 
@@ -280,6 +279,7 @@ function CreateProjectModal({ onClose, onCreated, erpType }) {
         description: form.description || undefined,
         status: form.status,
         budget: form.budget ? Number(form.budget) : undefined,
+        clientName: form.clientName || undefined,
       };
       const svc = erpType === 'BUILDER' ? projectService.builderCreate : projectService.create;
       await svc(payload);
@@ -305,6 +305,10 @@ function CreateProjectModal({ onClose, onCreated, erpType }) {
             <div className="form-group">
               <label className="form-label">Project Name *</label>
               <input className="form-input" placeholder="e.g., Skyline Towers Phase 3" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoFocus />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Client Name</label>
+              <input className="form-input" placeholder="e.g., Rahul Sharma" value={form.clientName} onChange={(e) => setForm({ ...form, clientName: e.target.value })} />
             </div>
             <div className="form-group">
               <label className="form-label">Description</label>

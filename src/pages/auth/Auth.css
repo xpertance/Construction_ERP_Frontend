@@ -13,7 +13,8 @@
 }
 
 .auth-container {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
   max-width: 960px;
   width: 100%;
   border-radius: var(--radius-xl);
@@ -156,7 +157,6 @@
 
 /* Side Panel — Subtle, professional */
 .auth-side {
-  width: 380px;
   background: #F0FAF6;
   display: flex;
   align-items: center;
